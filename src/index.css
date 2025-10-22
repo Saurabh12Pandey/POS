@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #bill-content,
+  #bill-content * {
+    visibility: visible;
+  }
+
+  #bill-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  @page {
+    size: 80mm auto;
+    margin: 5mm;
+  }
+}
+
+/* ============================================
+   COMPREHENSIVE FIX: Click & Interaction Issues
+   ============================================ */
+
+/* ===== BASE LAYER: Ensure main content is interactive ===== */
+html,
+body,
+#root,
+#app,
+main,
+.app-content {
+  pointer-events: auto !important;
+  position: relative;
+}
+
+/* Prevent background scroll when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* ===== CRITICAL FIX: All Interactive Elements ===== */
+/* Ensure ALL form elements and buttons are ALWAYS clickable */
+button,
+input,
+select,
+textarea,
+a,
+label,
+[role="button"],
+[type="button"],
+[type="submit"],
+[type="reset"],
+[contenteditable="true"] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative;
+}
+
+/* Disabled elements should still block pointer but show not-allowed cursor */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed !important;
+}
+
+/* ===== DROPDOWN & SELECT FIX ===== */
+/* Specific fix for dropdowns, selects, and their options */
+select,
+.select,
+option,
+[role="listbox"],
+[role="combobox"],
+[role="option"] {
+  pointer-events: auto !important;
+  z-index: 100 !important;
+  position: relative;
+  cursor: pointer !important;
+}
+
+/* Dropdown menus should be on top */
+.dropdown-menu,
+[role="menu"],
+.select-options,
+.react-select__menu,
+.react-select__option {
+  pointer-events: auto !important;
+  z-index: 9999 !important;
+  position: absolute;
+  cursor: pointer !important;
+}
+
+/* ===== INPUT FOCUS FIX ===== */
+/* Ensure focused inputs stay on top and are clickable */
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  z-index: 101 !important;
+  position: relative;
+  pointer-events: auto !important;
+}
+
+/* ===== MODAL & OVERLAY FIX ===== */
+/* Modal containers should allow pointer events */
+.fixed,
+.absolute {
+  pointer-events: auto !important;
+}
+
+/* But modal backdrops should pass through to close */
+.fixed.inset-0.bg-opacity-50,
+.fixed.inset-0.bg-black,
+[class*="backdrop"] {
+  pointer-events: auto !important;
+}
+
+/* Modal content must be fully interactive */
+.fixed > .bg-white,
+.fixed > div > .bg-white,
+.modal-content,
+[role="dialog"],
+[aria-modal="true"] {
+  pointer-events: auto !important;
+  z-index: 10000 !important;
+  position: relative;
+}
+
+/* All children of modals are clickable */
+[role="dialog"] *,
+[aria-modal="true"] *,
+.modal-content * {
+  pointer-events: auto !important;
+}
+
+/* ===== REMOVE BLOCKING ELEMENTS ===== */
+/* Remove any empty overlays */
+.fixed.inset-0:empty,
+.absolute.inset-0:empty,
+div:empty[class*="overlay"] {
+  display: none !important;
+}
+
+/* ===== Z-INDEX HIERARCHY ===== */
+/* Clear z-index layers from lowest to highest */
+.z-0 { z-index: 0 !important; }
+.z-10 { z-index: 10 !important; }
+.z-20 { z-index: 20 !important; }
+.z-30 { z-index: 30 !important; }
+.z-40 { z-index: 40 !important; }
+.z-50 { z-index: 9999 !important; }
+
+/* Modals are highest */
+[role="dialog"],
+[aria-modal="true"] {
+  z-index: 10000 !important;
+}
+
+/* ===== PSEUDO-ELEMENTS FIX ===== */
+/* Prevent pseudo-elements from blocking clicks */
+*::before,
+*::after {
+  pointer-events: none !important;
+}
+
+/* But allow them on buttons and links */
+button::before,
+button::after,
+a::before,
+a::after {
+  pointer-events: auto !important;
+}
+
+/* ===== FORM ELEMENTS IN CONTAINERS ===== */
+/* Ensure form elements in any container stay clickable */
+div button,
+div input,
+div select,
+div textarea,
+form button,
+form input,
+form select,
+form textarea {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== SPECIFIC COMPONENT FIXES ===== */
+/* Fix for React Select and similar libraries */
+.react-select__control,
+.react-select__input,
+.react-select__value-container {
+  pointer-events: auto !important;
+  z-index: 100 !important;
+}
+
+/* Fix for date pickers */
+.react-datepicker,
+.react-datepicker__input-container input,
+[class*="datepicker"] {
+  pointer-events: auto !important;
+  z-index: 9999 !important;
+}
+
+/* Fix for custom dropdowns */
+[class*="dropdown"],
+[class*="select"],
+[class*="menu"] {
+  pointer-events: auto !important;
+}
+
+/* ===== CLICK HANDLERS ===== */
+/* Ensure elements with onClick handlers are clickable */
+[onclick],
+[data-clickable="true"] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* ===== OPACITY & VISIBILITY FIX ===== */
+/* Don't let invisible elements block clicks */
+[style*="opacity: 0"],
+[style*="visibility: hidden"] {
+  pointer-events: none !important;
+}
+
+/* But allow if they're being used for accessibility */
+.sr-only,
+[aria-hidden="true"] {
+  pointer-events: none !important;
+}
+
+/* ===== SCROLLABLE AREAS ===== */
+/* Ensure scrollable areas and their content are interactive */
+.overflow-auto,
+.overflow-scroll,
+.overflow-y-auto,
+.overflow-x-auto {
+  pointer-events: auto !important;
+}
+
+/* ===== TABLE FIX ===== */
+/* Ensure table elements are clickable */
+table,
+thead,
+tbody,
+tfoot,
+tr,
+th,
+td {
+  pointer-events: auto !important;
+}
+
+/* Table buttons and inputs */
+table button,
+table input,
+table select,
+td button,
+td input,
+td select {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== DEBUGGING HELPER ===== */
+/* Uncomment to visualize clickable areas during development */
+/*
+button, input, select, textarea {
+  outline: 2px solid rgba(0, 255, 0, 0.5) !important;
+  background: rgba(0, 255, 0, 0.1) !important;
+}
+.fixed.inset-0 {
+  outline: 3px solid rgba(255, 0, 0, 0.5) !important;
+}
+[role="dialog"] {
+  outline: 3px solid rgba(0, 0, 255, 0.5) !important;
+}
+*/
+
+/* ===== ACCESSIBILITY ===== */
+/* Ensure keyboard navigation works */
+*:focus-visible {
+  outline: 2px solid #ff7e00;
+  outline-offset: 2px;
+  z-index: 101 !important;
+  position: relative;
+}
+
+/* ===== FINAL CATCH-ALL ===== */
+/* If nothing else works, ensure these core interactive elements work */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="search"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="checkbox"],
+input[type="radio"],
+button[type="button"],
+button[type="submit"] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
